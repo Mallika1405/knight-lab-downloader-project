@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "knight-lab-downloader"
+version = "0.1.0"
+description = "Knight Lab downloader prototype for ENA/SRA FASTQ retrieval"
+requires-python = ">=3.9"
+dependencies = ["click","joblib"]
+
+[project.scripts]
+downloader = "downloader.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
