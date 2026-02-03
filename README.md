@@ -16,7 +16,7 @@ A robust Python tool for downloading FASTQ files from ENA/SRA databases with sup
 
 ```bash
 # Install dependencies
-pip3 install click joblib
+pip install click joblib
 
 # Download a study (from project root directory)
 python3 -m downloader.cli download-study PRJNA1073967
@@ -33,7 +33,7 @@ python3 -m downloader.cli download-study PRJNA1073967 --jobs 8
 ### 1. Install Python Dependencies
 
 ```bash
-pip3 install click joblib
+pip install click joblib
 ```
 
 ### 2. Install Aspera (Optional but Recommended)
@@ -198,7 +198,7 @@ python3 -m downloader.cli download-study PRJNA1073967
 
 **Solution:**
 ```bash
-pip3 install joblib
+pip install joblib
 ```
 
 Alternatively, run with `--jobs 1` (sequential mode doesn't require joblib).
@@ -477,7 +477,7 @@ A robust Python tool for downloading FASTQ files from ENA/SRA databases with sup
 
 ```bash
 # Install dependencies
-pip3 install click joblib
+pip install click joblib
 
 # Download a study (from project root directory)
 python3 -m downloader.cli download-study PRJNA1073967
@@ -494,7 +494,7 @@ python3 -m downloader.cli download-study PRJNA1073967 --jobs 8
 ### 1. Install Python Dependencies
 
 ```bash
-pip3 install click joblib
+pip install click joblib
 ```
 
 ### 2. Install Aspera (Optional but Recommended)
@@ -659,7 +659,7 @@ python3 -m downloader.cli download-study PRJNA1073967
 
 **Solution:**
 ```bash
-pip3 install joblib
+pip install joblib
 ```
 
 Alternatively, run with `--jobs 1` (sequential mode doesn't require joblib).
@@ -938,7 +938,7 @@ A robust Python tool for downloading FASTQ files from ENA/SRA databases with sup
 
 ```bash
 # Install dependencies
-pip3 install click joblib
+pip install click joblib
 
 # Download a study (from project root directory)
 python3 -m downloader.cli download-study PRJNA1073967
@@ -955,7 +955,7 @@ python3 -m downloader.cli download-study PRJNA1073967 --jobs 8
 ### 1. Install Python Dependencies
 
 ```bash
-pip3 install click joblib
+pip install click joblib
 ```
 
 ### 2. Install Aspera (Optional but Recommended)
@@ -1120,7 +1120,7 @@ python3 -m downloader.cli download-study PRJNA1073967
 
 **Solution:**
 ```bash
-pip3 install joblib
+pip install joblib
 ```
 
 Alternatively, run with `--jobs 1` (sequential mode doesn't require joblib).
