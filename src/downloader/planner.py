@@ -1,13 +1,31 @@
+"""
+Download planning for ENA FASTQ files.
+
+This module queries the ENA API to build a list of download tasks
+for all FASTQ files associated with a study accession.
+"""
 from dataclasses import dataclass
 from pathlib import Path
 from typing import List
 import urllib.request
 import urllib.parse
+import urllib.error
 import json
 
 
 @dataclass(frozen=True)
 class DownloadTask:
+    """
+    Represents a single file download task.
+    
+    Attributes:
+        study: Study accession (e.g., PRJNA1073967)
+        sample_accession: Sample ID (e.g., SAMN39876543)
+        run_accession: Run ID (e.g., SRR12345678)
+        read: Read number (R1, R2, etc.)
+        output_path: Local path where file should be saved
+        url: Full download URL (FTP or Aspera)
+    """
     study: str
     sample_accession: str
     run_accession: str
@@ -16,23 +34,40 @@ class DownloadTask:
     url: str
 
 
-def plan_downloads(study_accession: str, out_dir: Path, use_aspera: bool = False) -> List[DownloadTask]:
+def plan_downloads(
+    study_accession: str,
+    out_dir: Path,
+    use_aspera: bool = False
+) -> List[DownloadTask]:
     """
     Query ENA API to get all FASTQ download URLs for a study.
     
     Args:
         study_accession: ENA/SRA study ID (e.g., 'ERP021896', 'PRJNA1073967')
-        out_dir: Base output directory
-        use_aspera: If True, use Aspera URLs instead of FTP
+        out_dir: Base output directory (files saved to out_dir/study_accession/)
+        use_aspera: If True, use Aspera URLs; otherwise use FTP URLs
     
     Returns:
-        List of DownloadTask objects ready to download
+        List of DownloadTask objects ready for downloading
+        
+    Raises:
+        ValueError: If study accession is invalid or no data found
+        RuntimeError: If API request fails
+        
+    Example:
+        >>> tasks = plan_downloads("PRJNA1073967", Path("data"))
+        >>> print(f"Found {len(tasks)} files to download")
     """
+    # Validate input
+    if not study_accession or not study_accession.strip():
+        raise ValueError("Study accession cannot be empty")
+    
+    study_accession = study_accession.strip()
     
     # ENA Portal API endpoint
     base_url = "https://www.ebi.ac.uk/ena/portal/api/filereport"
     
-    # Fields we need from ENA
+    # Fields we need from the API
     fields = [
         "run_accession",
         "sample_accession",
@@ -40,7 +75,7 @@ def plan_downloads(study_accession: str, out_dir: Path, use_aspera: bool = False
         "fastq_aspera",
     ]
     
-    # Build the query
+    # Build query parameters
     params = {
         "accession": study_accession,
         "result": "read_run",
@@ -51,15 +86,31 @@ def plan_downloads(study_accession: str, out_dir: Path, use_aspera: bool = False
     
     url = f"{base_url}?{urllib.parse.urlencode(params)}"
     
-    # Fetch data from ENA
+    # Fetch data from ENA API
     try:
-        with urllib.request.urlopen(url) as response:
+        with urllib.request.urlopen(url, timeout=30) as response:
             data = json.loads(response.read().decode())
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            raise ValueError(
+                f"Study '{study_accession}' not found in ENA. "
+                "Check the accession and try again."
+            )
+        else:
+            raise RuntimeError(f"ENA API HTTP error {e.code}: {e.reason}")
+    except urllib.error.URLError as e:
+        raise RuntimeError(f"Failed to connect to ENA API: {e.reason}")
+    except json.JSONDecodeError as e:
+        raise RuntimeError(f"Invalid JSON response from ENA API: {e}")
     except Exception as e:
-        raise RuntimeError(f"Failed to fetch data from ENA for {study_accession}: {e}")
+        raise RuntimeError(f"Unexpected error fetching data from ENA: {e}")
     
+    # Validate response
     if not data:
-        raise ValueError(f"No data found for study {study_accession}")
+        raise ValueError(
+            f"No FASTQ files found for study '{study_accession}'. "
+            "This study may not have sequencing data."
+        )
     
     # Build download tasks
     tasks: List[DownloadTask] = []
@@ -69,44 +120,42 @@ def plan_downloads(study_accession: str, out_dir: Path, use_aspera: bool = False
         run_acc = entry.get("run_accession")
         sample_acc = entry.get("sample_accession")
         
+        # Skip entries without required fields
         if not run_acc or not sample_acc:
             continue
         
-        # Get URLs (FTP or Aspera)
+        # Get URLs based on selected method
         if use_aspera:
             urls_raw = entry.get("fastq_aspera", "")
         else:
             urls_raw = entry.get("fastq_ftp", "")
         
+        # Skip if no URLs available
         if not urls_raw:
             continue
         
-        # URLs are semicolon-separated (R1;R2 or just R1 for single-end)
-        urls = urls_raw.split(";")
+        # URLs are semicolon-separated (e.g., "path/R1.fastq.gz;path/R2.fastq.gz")
+        urls = [u.strip() for u in urls_raw.split(";") if u.strip()]
         
         for i, url in enumerate(urls, start=1):
-            url = url.strip()
-            if not url:
-                continue
-            
             # Determine read number (R1, R2, etc.)
             read = f"R{i}"
+            
+            # Normalize URL format
+            if use_aspera:
+                # Aspera URLs should have the era-fasp@ prefix
+                if not url.startswith(("era-fasp@", "fasp://")):
+                    url = f"era-fasp@{url}"
+            else:
+                # FTP URLs should have the ftp:// prefix
+                if not url.startswith("ftp://"):
+                    url = f"ftp://{url}"
             
             # Build output filename: SAMPLE.RUN.R1.fastq.gz
             filename = f"{sample_acc}.{run_acc}.{read}.fastq.gz"
             output_path = out_study_dir / filename
             
-            # Prepend protocol if needed
-            if use_aspera and not url.startswith("era-fasp@"):
-                # Aspera URLs from ENA look like: era-fasp@fasp.sra.ebi.ac.uk:vol1/fastq/...
-                # Sometimes they're already prefixed, sometimes not
-                if not url.startswith("fasp://") and not url.startswith("era-fasp@"):
-                    url = f"era-fasp@{url}"
-            else:
-                # FTP URLs should have ftp:// prefix
-                if not url.startswith("ftp://"):
-                    url = f"ftp://{url}"
-            
+            # Create download task
             tasks.append(
                 DownloadTask(
                     study=study_accession,
@@ -118,11 +167,11 @@ def plan_downloads(study_accession: str, out_dir: Path, use_aspera: bool = False
                 )
             )
     
+    # Final validation
+    if not tasks:
+        raise ValueError(
+            f"No downloadable FASTQ files found for study '{study_accession}'. "
+            f"The API returned {len(data)} runs, but none had valid download URLs."
+        )
+    
     return tasks
-
-
-def plan_downloads_stub(study_accession: str, out_dir: Path) -> List[DownloadTask]:
-    """
-    Stub planner for testing - now calls the real implementation!
-    """
-    return plan_downloads(study_accession, out_dir, use_aspera=False)

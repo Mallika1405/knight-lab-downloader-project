@@ -1,0 +1,103 @@
+Study: ERP021896
+Out:   data1/ERP021896
+Jobs:  4 | Method: aspera | Retry: 5
+Planned tasks: 1968
+
+
+============================================================
+Starting downloads: 1968 files with 4 parallel job(s)
+Method: Aspera
+============================================================
+
+Hello
+↓ Downloading (Aspera): SAMEA103753168.ERR1866474.R1.fastq.gz (attempt 1/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103765168.ERR1866491.R1.fastq.gz (attempt 1/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103766668.ERR1866493.R1.fastq.gz (attempt 1/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103777918.ERR1866510.R1.fastq.gz (attempt 1/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']
+✗ Failed: SAMEA103766668.ERR1866493.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103777918.ERR1866510.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103765168.ERR1866491.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103753168.ERR1866474.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']' timed out after 900 seconds
+  Retrying in 2s...
+  Retrying in 2s...
+  Retrying in 2s...
+  Retrying in 2s...
+Hello
+↓ Downloading (Aspera): SAMEA103765168.ERR1866491.R1.fastq.gz (attempt 2/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103777918.ERR1866510.R1.fastq.gz (attempt 2/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103753168.ERR1866474.R1.fastq.gz (attempt 2/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103766668.ERR1866493.R1.fastq.gz (attempt 2/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']
+✗ Failed: SAMEA103765168.ERR1866491.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103777918.ERR1866510.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']' timed out after 900 seconds
+  Retrying in 4s...
+✗ Failed: SAMEA103766668.ERR1866493.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103753168.ERR1866474.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']' timed out after 900 seconds
+  Retrying in 4s...
+  Retrying in 4s...
+  Retrying in 4s...
+Hello
+Hello
+Hello
+↓ Downloading (Aspera): SAMEA103753168.ERR1866474.R1.fastq.gz (attempt 3/5)
+↓ Downloading (Aspera): SAMEA103777918.ERR1866510.R1.fastq.gz (attempt 3/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']
+↓ Downloading (Aspera): SAMEA103765168.ERR1866491.R1.fastq.gz (attempt 3/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103766668.ERR1866493.R1.fastq.gz (attempt 3/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']
+✗ Failed: SAMEA103766668.ERR1866493.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103753168.ERR1866474.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103777918.ERR1866510.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103765168.ERR1866491.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']' timed out after 900 seconds
+  Retrying in 8s...
+  Retrying in 8s...
+  Retrying in 8s...
+  Retrying in 8s...
+Hello
+Hello
+↓ Downloading (Aspera): SAMEA103753168.ERR1866474.R1.fastq.gz (attempt 4/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']
+↓ Downloading (Aspera): SAMEA103765168.ERR1866491.R1.fastq.gz (attempt 4/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']
+Hello
+Hello
+↓ Downloading (Aspera): SAMEA103777918.ERR1866510.R1.fastq.gz (attempt 4/5)
+↓ Downloading (Aspera): SAMEA103766668.ERR1866493.R1.fastq.gz (attempt 4/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']
+✗ Failed: SAMEA103777918.ERR1866510.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']' timed out after 900 seconds
+  Retrying in 16s...
+✗ Failed: SAMEA103766668.ERR1866493.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103765168.ERR1866491.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']' timed out after 900 seconds
+✗ Failed: SAMEA103753168.ERR1866474.R1.fastq.gz - Command '['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']' timed out after 900 seconds
+  Retrying in 16s...
+  Retrying in 16s...
+  Retrying in 16s...
+Hello
+Hello
+↓ Downloading (Aspera): SAMEA103753168.ERR1866474.R1.fastq.gz (attempt 5/5)
+Hello
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/004/ERR1866474/ERR1866474.fastq.gz', 'data1/ERP021896/SAMEA103753168.ERR1866474.R1.fastq.gz']
+↓ Downloading (Aspera): SAMEA103777918.ERR1866510.R1.fastq.gz (attempt 5/5)
+↓ Downloading (Aspera): SAMEA103765168.ERR1866491.R1.fastq.gz (attempt 5/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/000/ERR1866510/ERR1866510.fastq.gz', 'data1/ERP021896/SAMEA103777918.ERR1866510.R1.fastq.gz']
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/001/ERR1866491/ERR1866491.fastq.gz', 'data1/ERP021896/SAMEA103765168.ERR1866491.R1.fastq.gz']
+Hello
+↓ Downloading (Aspera): SAMEA103766668.ERR1866493.R1.fastq.gz (attempt 5/5)
+['/Applications/IBM Aspera Connect.app/Contents/Resources/ascp', '-QT', '-k', '1', '-l', '300m', '-P', '33001', 'era-fasp@fasp.sra.ebi.ac.uk:/vol1/fastq/ERR186/003/ERR1866493/ERR1866493.fastq.gz', 'data1/ERP021896/SAMEA103766668.ERR1866493.R1.fastq.gz']
